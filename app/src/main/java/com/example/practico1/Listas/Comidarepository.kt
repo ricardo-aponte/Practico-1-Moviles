@@ -5,17 +5,17 @@ import com.example.practico1.Models.PostComida
 object Comidarepository {
     private val comidas = mapOf(
         "Pizza" to listOf(
-            PostComida("Pizza", "https://cdn.bolivia.com/gastronomia/2011/08/25/pizza-margarita-3684.webp"),
-            PostComida("Pizza", "https://images.cookforyourlife.org/wp-content/uploads/2015/08/Goat-Cheese-Onion-Spinach-Lemon-Pizza-2-1-e1676343552203.jpg"),
-            PostComida("Pizza", "https://images.ctfassets.net/j8tkpy1gjhi5/5OvVmigx6VIUsyoKz1EHUs/b8173b7dcfbd6da341ce11bcebfa86ea/Salami-pizza-hero.jpg"),
-            PostComida("Pizza", "https://www.clarin.com/img/2023/08/01/SL3EslnOA_1256x620__1.jpg")
+            PostComida("Pizza1", "drawable://pizza1"),
+            PostComida("Pizza2", "drawable://pizza2"),
+            PostComida("Pizza3", "drawable://pizza3"),
+            PostComida("Pizza4", "drawable://pizza4")
         ),
 
         "Ceviche" to listOf(
-            PostComida("Ceviche", "https://images.cookforyourlife.org/wp-content/uploads/2018/08/Shrimp-Ceviche-e1676418997526.jpg"),
-            PostComida("Ceviche", "https://www.recetasnestle.com.ec/sites/default/files/styles/recipe_detail_desktop_new/public/srh_recipes/bbb31707c4bd37def6dd0ae89d42e085.webp?itok=1U9BUf6D"),
-            PostComida("Ceviche", "https://www.elespectador.com/resizer/v2/2AVD5Z6Y2ZFWHETPQGCPLMNK4A.jpg?auth=82394bc07906097860918c7a77b6320dbba80a4b67cc293a909e810ae6941229&width=920&height=613&smart=true&quality=60"),
-            PostComida("Ceviche", "https://keviniscooking.com/wp-content/uploads/2024/06/Shrimp-Ceviche-Ceviche-de-Camaron-square.jpg")
+            PostComida("Ceviche1", "drawable://ceviche1"),
+            PostComida("Ceviche2", "drawable://ceviche2"),
+            PostComida("Ceviche3", "drawable://cevich3"),
+            PostComida("Ceviche4", "drawable://ceviche4")
         ),
         "Hamburguesa" to listOf(
             PostComida("Hamburguesa", "https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg"),

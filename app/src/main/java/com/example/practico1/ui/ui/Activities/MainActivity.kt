@@ -9,6 +9,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -343,22 +344,52 @@ fun ComidaImagen(
     nombreComida: String,
     modifier: Modifier = Modifier
 ) {
-    AsyncImage(
-        model = ImageRequest.Builder(LocalContext.current)
-            .data(url)
-            .crossfade(300)
-            .size(800, 1200)
-            .scale(Scale.FILL)
-            .memoryCachePolicy(CachePolicy.ENABLED)
-            .diskCachePolicy(CachePolicy.ENABLED)
-            .networkCachePolicy(CachePolicy.ENABLED)
-            .build(),
-        contentDescription = "Imagen de $nombreComida",
-        placeholder = painterResource(R.drawable.ic_launcher_foreground),
-        error = painterResource(R.drawable.ic_launcher_foreground),
-        contentScale = ContentScale.Crop,
-        modifier = modifier
-    )
+    val context = LocalContext.current
+
+    // Verificar si es un recurso local (formato: drawable://nombre_imagen)
+    if (url.startsWith("drawable://")) {
+        val resourceName = url.removePrefix("drawable://")
+        val resourceId = context.resources.getIdentifier(
+            resourceName.substringBefore("."), // Remover extensión si existe
+            "drawable",
+            context.packageName
+        )
+
+        if (resourceId != 0) {
+            Image(
+                painter = painterResource(id = resourceId),
+                contentDescription = "Imagen de $nombreComida",
+                contentScale = ContentScale.Crop,
+                modifier = modifier
+            )
+        } else {
+            // Fallback si no encuentra la imagen local
+            Image(
+                painter = painterResource(R.drawable.ic_launcher_foreground),
+                contentDescription = "Imagen de $nombreComida",
+                contentScale = ContentScale.Crop,
+                modifier = modifier
+            )
+        }
+    } else {
+
+        AsyncImage(
+            model = ImageRequest.Builder(context)
+                .data(url)
+                .crossfade(300)
+                .size(800, 1200)
+                .scale(Scale.FILL)
+                .memoryCachePolicy(CachePolicy.ENABLED)
+                .diskCachePolicy(CachePolicy.ENABLED)
+                .networkCachePolicy(CachePolicy.ENABLED)
+                .build(),
+            contentDescription = "Imagen de $nombreComida",
+            placeholder = painterResource(R.drawable.ic_launcher_foreground),
+            error = painterResource(R.drawable.ic_launcher_foreground),
+            contentScale = ContentScale.Crop,
+            modifier = modifier
+        )
+    }
 }
 
 @Composable
