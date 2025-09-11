@@ -21,6 +21,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.Red
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.practico1.Models.PostComida
 import com.example.practico1.ui.ui.theme.Practico1Theme
@@ -40,7 +41,7 @@ class LikesActivity : ComponentActivity() {
                 Scaffold(
                     topBar = {
                         CenterAlignedTopAppBar(
-                            title = { Text("Mis Comidas Favoritas") },
+                            title = { Text("LIKES") },
                             navigationIcon = {
                                 IconButton(onClick = { finish() }) {
                                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
@@ -88,7 +89,7 @@ fun ComidaFavoritaItem(comida: PostComida) {
             .padding(vertical = 8.dp, horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Imagen con bordes redondeados
+
         Box(
             modifier = Modifier
                 .size(100.dp)
@@ -114,7 +115,7 @@ fun ComidaFavoritaItem(comida: PostComida) {
             )
 
             Text(
-                text = "Añadido a favoritos",
+                text = "",
                 style = MaterialTheme.typography.bodyMedium,
                 color = Color.Gray
             )
@@ -128,5 +129,47 @@ fun ComidaFavoritaItem(comida: PostComida) {
                 .padding(8.dp)
                 .size(24.dp)
         )
+    }
+}
+
+
+
+@Preview(showBackground = true)
+@Composable
+fun ComidaFavoritaItemPreview() {
+    Practico1Theme {
+        ComidaFavoritaItem(
+            comida = PostComida(
+                "Hamburguesa",
+                "https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg"
+            )
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun PantallaLikesConDatosPreview() {
+    Practico1Theme {
+        PantallaLikes(
+            comidasConLike = listOf(
+                PostComida(
+                    "Pizza",
+                    "https://cdn.bolivia.com/gastronomia/2011/08/25/pizza-margarita-3684.webp"
+                ),
+                PostComida(
+                    "Tacos",
+                    "https://images.pexels.com/photos/2336674/pexels-photo-2336674.jpeg"
+                )
+            )
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun PantallaLikesVaciaPreview() {
+    Practico1Theme {
+        PantallaLikes(comidasConLike = emptyList())
     }
 }

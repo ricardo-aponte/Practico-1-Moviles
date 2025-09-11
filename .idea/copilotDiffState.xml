@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/app/src/main/java/com/example/practico1/Models/PostComida.kt">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/app/src/main/java/com/example/practico1/Models/PostComida.kt" />
+              <option name="originalContent" value="package com.example.practico1.Models&#10;&#10;import java.io.Serializable&#10;&#10;class PostComida(&#10;    val nombreComida: String,&#10;    val imagenComida: String&#10;) : Serializable&#10;" />
+              <option name="updatedContent" value="package com.example.practico1.Models&#10;&#10;import java.io.Serializable&#10;&#10;class PostComida(&#10;    val nombreComida: String,&#10;    val imagenComida: String&#10;) : Serializable" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

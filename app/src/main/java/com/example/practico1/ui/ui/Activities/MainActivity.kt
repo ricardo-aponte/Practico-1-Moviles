@@ -1,4 +1,6 @@
+
 package com.example.practico1.ui.ui.Activities
+import com.example.practico1.ui.theme.Practico1Theme
 
 import com.example.practico1.Listas.Comidarepository
 import android.content.Intent
@@ -34,8 +36,14 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color.Companion.Red
 import androidx.compose.ui.text.font.FontWeight
+import coil.request.CachePolicy
+import coil.request.ImageRequest
+import coil.size.Scale
 import com.example.practico1.Models.PostComida
 import com.example.practico1.R
+import com.example.practico1.ui.ui.Activities.ComidaFavoritaItem
+import com.example.practico1.ui.ui.Activities.LikesActivity
+import com.example.practico1.ui.ui.Activities.PantallaLikes
 
 
 class MainActivity : ComponentActivity() {
@@ -53,6 +61,31 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
+fun FavoritosButton(
+    foodConLikes: List<PostComida>,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    FloatingActionButton(
+        onClick = {
+            val intent = Intent(context, LikesActivity::class.java).apply {
+                putExtra("comidas_likes", ArrayList(foodConLikes))
+            }
+            context.startActivity(intent)
+        },
+        modifier = modifier,
+        containerColor = MaterialTheme.colorScheme.primary,
+        contentColor = Color.White
+    ) {
+        Icon(
+            imageVector = Icons.Default.Favorite,
+            contentDescription = "Ver mis LIKES"
+        )
+    }
+}
+
+
+@Composable
 fun TinderFood(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val comidas = remember {
@@ -68,6 +101,16 @@ fun TinderFood(modifier: Modifier = Modifier) {
     var tiposComida by remember { mutableStateOf(comidas.keys.toList()) }
     var tipoComidaActual by remember { mutableIntStateOf(0) }
     var indiceImagenActual by remember { mutableIntStateOf(0) }
+
+    val avanzarCategoria = {
+        tiposComida = tiposComida.toMutableList().apply {
+            if (tipoComidaActual in indices) removeAt(tipoComidaActual)
+        }
+        if (tipoComidaActual >= tiposComida.size) {
+            tipoComidaActual = maxOf(0, tiposComida.size - 1)
+        }
+        indiceImagenActual = 0
+    }
 
     if (tiposComida.isEmpty()) {
         Box(modifier = modifier.fillMaxSize().padding(16.dp)) {
@@ -149,28 +192,17 @@ fun TinderFood(modifier: Modifier = Modifier) {
             }
 
 
-            FloatingActionButton(
-                onClick = {
-                    val intent = Intent(context, LikesActivity::class.java).apply {
-                        putExtra("comidas_likes", ArrayList(foodConLikes))
-                    }
-                    context.startActivity(intent)
-                },
+            FavoritosButton(
+                foodConLikes = foodConLikes,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(8.dp)
-                    .size(56.dp),
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = Color.White
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Favorite,
-                    contentDescription = "Ver favoritos"
-                )
-            }
+                    .size(56.dp)
+            )
         }
         return
     }
+
 
     val nombreComidaActual = tiposComida[tipoComidaActual]
     val imagenesComidaActual = comidas[nombreComidaActual] ?: emptyList()
@@ -194,47 +226,21 @@ fun TinderFood(modifier: Modifier = Modifier) {
 
             ComidaControles(
                 onNoMeGusta = {
-                    tiposComida = tiposComida.toMutableList().apply {
-                        removeAt(tipoComidaActual)
-                    }
-                    if (tipoComidaActual >= tiposComida.size) {
-                        tipoComidaActual = maxOf(0, tiposComida.size - 1)
-                    }
-                    indiceImagenActual = 0
+                    avanzarCategoria()
                 },
                 onMeGusta = {
                     foodConLikes.add(comidaActual)
-                    tiposComida = tiposComida.toMutableList().apply {
-                        removeAt(tipoComidaActual)
-                    }
-                    if (tipoComidaActual >= tiposComida.size) {
-                        tipoComidaActual = maxOf(0, tiposComida.size - 1)
-                    }
-                    indiceImagenActual = 0
+                    avanzarCategoria()
                 }
             )
         }
-
-
-        FloatingActionButton(
-            onClick = {
-                val intent = Intent(context, LikesActivity::class.java).apply {
-                    putExtra("comidas_likes", ArrayList(foodConLikes))
-                }
-                context.startActivity(intent)
-            },
+        FavoritosButton(
+            foodConLikes = foodConLikes,
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(8.dp)
-                .size(56.dp),
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = Color.White
-        ) {
-            Icon(
-                imageVector = Icons.Default.Favorite,
-                contentDescription = "Ver favoritos"
-            )
-        }
+                .size(56.dp)
+        )
     }
 }
 
@@ -255,7 +261,6 @@ fun ComidaCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
-            // Imagen de fondo
             ComidaImagen(
                 url = comida.imagenComida,
                 nombreComida = comida.nombreComida,
@@ -314,7 +319,6 @@ fun ComidaCard(
                 }
             }
 
-            // Áreas táctiles transparentes para navegar entre imágenes
             Row(modifier = Modifier.fillMaxSize()) {
                 Box(
                     modifier = Modifier
@@ -340,7 +344,15 @@ fun ComidaImagen(
     modifier: Modifier = Modifier
 ) {
     AsyncImage(
-        model = url,
+        model = ImageRequest.Builder(LocalContext.current)
+            .data(url)
+            .crossfade(300)
+            .size(800, 1200)
+            .scale(Scale.FILL)
+            .memoryCachePolicy(CachePolicy.ENABLED)
+            .diskCachePolicy(CachePolicy.ENABLED)
+            .networkCachePolicy(CachePolicy.ENABLED)
+            .build(),
         contentDescription = "Imagen de $nombreComida",
         placeholder = painterResource(R.drawable.ic_launcher_foreground),
         error = painterResource(R.drawable.ic_launcher_foreground),
@@ -361,7 +373,6 @@ fun ComidaControles(
         horizontalArrangement = Arrangement.spacedBy(32.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Botón No me gusta (X) - Estilo Tinder
         Surface(
             modifier = Modifier
                 .size(80.dp)
@@ -383,7 +394,6 @@ fun ComidaControles(
             }
         }
 
-        // Botón Me gusta (Corazón) - Estilo Tinder
         Surface(
             modifier = Modifier
                 .size(80.dp)
@@ -406,6 +416,12 @@ fun ComidaControles(
         }
     }
 }
+
+
+
+
+
+
 
 @Preview(showBackground = true)
 @Composable
@@ -435,7 +451,7 @@ fun ComidaCardPreview() {
 }
 
 
-@Preview(showBackground = true)
+/*@Preview(showBackground = true)
 @Composable
 fun ComidaControlesPreview() {
     Practico1Theme {
@@ -448,7 +464,7 @@ fun ComidaControlesPreview() {
 
 
 
-@Preview(showBackground = true)
+ @Preview(showBackground = true)
 @Composable
 fun ComidaFavoritaItemPreview() {
     Practico1Theme {
@@ -486,10 +502,12 @@ fun PantallaLikesConDatosPreview() {
 }
 
 
-@Preview(showBackground = true)
+ @Preview(showBackground = true)
 @Composable
 fun PantallaLikesVaciaPreview() {
     Practico1Theme {
         PantallaLikes(comidasConLike = emptyList())
     }
 }
+
+ */
